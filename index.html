@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10171c">
+  <meta name="description" content="Unas palabras sinceras para Francy, de Sebastián.">
+  <title>Para Francy — con sinceridad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #10171c;
+      --ink-soft: #172127;
+      --cream: #f2ede5;
+      --muted: #bbb8b1;
+      --rose: #d6a5a6;
+      --gold: #c9ab7b;
+      --line: rgba(242, 237, 229, .15);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(116, 77, 82, .18), transparent 34rem),
+        radial-gradient(ellipse at 10% 70%, rgba(73, 94, 96, .13), transparent 38rem),
+        linear-gradient(145deg, #121a20, #10171c 62%, #151b20);
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+    ::selection { color: var(--ink); background: var(--rose); }
+    .progress-track {
+      position: fixed;
+      z-index: 20;
+      inset: 0 0 auto;
+      height: 2px;
+      background: rgba(255,255,255,.07);
+    }
+    .progress-bar {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      transition: width .12s linear;
+    }
+    .site-header {
+      position: fixed;
+      z-index: 10;
+      inset: 2px 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem clamp(1.25rem, 5vw, 5rem);
+      border-bottom: 1px solid transparent;
+      transition: background .35s ease, border-color .35s ease;
+    }
+    .site-header.scrolled {
+      background: rgba(16, 23, 28, .84);
+      border-color: var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .monogram {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      letter-spacing: .08em;
+      text-decoration: none;
+    }
+    .monogram span { color: var(--rose); }
+    .header-actions { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); }
+    .top-nav { display: flex; gap: clamp(.8rem, 2.3vw, 2rem); }
+    .top-nav a {
+      color: var(--muted);
+      font-size: .68rem;
+      letter-spacing: .13em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .25s ease;
+    }
+    .top-nav a:hover { color: var(--cream); }
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .5rem 0;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .sound-icon { display: flex; align-items: center; gap: 2px; height: 14px; }
+    .sound-icon i { width: 2px; height: 5px; background: var(--rose); border-radius: 2px; }
+    .sound-toggle[aria-pressed="true"] .sound-icon i { animation: sound-wave .8s ease-in-out infinite alternate; }
+    .sound-icon i:nth-child(2) { animation-delay: .18s; height: 10px; }
+    .sound-icon i:nth-child(3) { animation-delay: .34s; height: 7px; }
+    @keyframes sound-wave { to { height: 13px; } }
+    main { overflow: clip; }
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      padding: 8rem 1.5rem 5rem;
+      isolation: isolate;
+    }
+    #particles {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 10% 8%;
+      border: 1px solid rgba(201, 171, 123, .12);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-content { width: min(100%, 850px); text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .8rem;
+      color: var(--gold);
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after { width: 28px; height: 1px; background: currentColor; content: ""; opacity: .7; }
+    .hero-name {
+      margin: 1.05rem 0 .45rem;
+      color: var(--rose);
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 3vw, 1.55rem);
+      font-style: italic;
+      letter-spacing: .08em;
+    }
+    h1, h2, p { margin-top: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; }
+    h1 {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: clamp(3rem, 8.6vw, 7.4rem);
+      letter-spacing: -.045em;
+      line-height: 1.05;
+    }
+    .hero-subtitle {
+      max-width: 470px;
+      margin: 1.7rem auto 2.3rem;
+      color: var(--muted);
+      font-size: clamp(.95rem, 2vw, 1.06rem);
+      line-height: 1.8;
+    }
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: .92rem 1.15rem .92rem 1.4rem;
+      border: 1px solid rgba(214, 165, 166, .55);
+      color: var(--cream);
+      font-size: .74rem;
+      letter-spacing: .09em;
+      text-decoration: none;
+      transition: background .3s ease, border-color .3s ease, transform .3s ease;
+    }
+    .primary-link:hover { transform: translateY(-3px); border-color: var(--rose); background: rgba(214, 165, 166, .1); }
+    .primary-link span { color: var(--rose); font-size: 1.1rem; transition: transform .3s ease; }
+    .primary-link:hover span { transform: translateX(4px); }
+    .scroll-note {
+      position: absolute;
+      bottom: 1.7rem;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      color: rgba(242, 237, 229, .47);
+      font-size: .61rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .scroll-note::before { width: 38px; height: 1px; background: currentColor; content: ""; }
+    .section { position: relative; padding: clamp(6rem, 13vw, 11rem) 1.5rem; }
+    .section-inner { width: min(100%, 960px); margin: 0 auto; }
+    .section-kicker {
+      display: block;
+      margin-bottom: 1rem;
+      color: var(--gold);
+      font-size: .68rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .section h2 {
+      margin-bottom: 1.6rem;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+    .apology-section { background: linear-gradient(180deg, rgba(22, 31, 37, .1), rgba(22, 31, 37, .74)); }
+    .apology-copy { max-width: 730px; margin-left: auto; }
+    .apology-copy p, .values-intro, .closing-copy {
+      color: #d0cdc7;
+      font-size: clamp(1rem, 1.7vw, 1.12rem);
+      line-height: 2;
+    }
+    .apology-copy p + p { margin-top: 1.15rem; }
+    .initial { float: left; margin: .02em .16em -.04em 0; color: var(--rose); font-family: var(--serif); font-size: 4.7rem; line-height: 1; }
+    .section-rule { width: 55px; height: 1px; margin: 2rem 0; background: var(--gold); opacity: .75; }
+    .no-excuses .section-inner { text-align: center; }
+    .no-excuses .section-intro { max-width: 610px; margin: 0 auto 3.2rem; color: var(--muted); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      text-align: left;
+    }
+    .thought-card {
+      position: relative;
+      min-height: 255px;
+      padding: 1.7rem 1.5rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+      transition: border-color .35s ease, transform .35s ease, background .35s ease;
+    }
+    .thought-card:hover { transform: translateY(-7px); border-color: rgba(214, 165, 166, .55); background: rgba(255,255,255,.055); }
+    .thought-card::after {
+      position: absolute;
+      right: -25px;
+      bottom: -63px;
+      width: 130px;
+      height: 130px;
+      border: 1px solid rgba(201, 171, 123, .2);
+      border-radius: 50%;
+      content: "";
+      transition: transform .6s ease;
+    }
+    .thought-card:hover::after { transform: scale(1.25); }
+    .card-number { color: var(--gold); font-family: var(--serif); font-size: 1.1rem; font-style: italic; }
+    .thought-card h3 { margin: 2rem 0 .7rem; font-family: var(--serif); font-size: 1.5rem; font-weight: 400; }
+    .thought-card p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.8; }
+    .values-section { background: linear-gradient(180deg, rgba(22, 31, 37, .66), rgba(22, 31, 37, .15)); }
+    .values-section .section-inner { max-width: 760px; }
+    .values-section h2 { max-width: 640px; }
+    .closing-copy { max-width: 700px; }
+    .signature-line { margin-top: 2rem; color: var(--rose); font-family: var(--serif); font-size: 1.5rem; font-style: italic; }
+    .letter-section { padding-top: clamp(5rem, 9vw, 7rem); padding-bottom: clamp(6rem, 13vw, 10rem); }
+    .letter-section .section-inner { max-width: 760px; text-align: center; }
+    .letter-shell {
+      position: relative;
+      width: min(100%, 530px);
+      min-height: 315px;
+      margin: 2.3rem auto 0;
+      padding: 2rem;
+      overflow: hidden;
+      border: 1px solid rgba(201, 171, 123, .34);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(214, 165, 166, .13), transparent 60%),
+        linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.01));
+      transition: min-height .6s ease, border-color .35s ease, background .45s ease;
+    }
+    .letter-shell.is-open { min-height: 570px; border-color: rgba(214, 165, 166, .55); }
+    .letter-seal {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      margin: 1rem auto 1.1rem;
+      place-items: center;
+      border: 1px solid rgba(214, 165, 166, .58);
+      border-radius: 50%;
+      color: var(--rose);
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      transition: transform .4s ease, background .4s ease;
+    }
+    .letter-shell.is-open .letter-seal { transform: rotate(45deg); background: rgba(214, 165, 166, .1); }
+    .letter-label { margin-bottom: .35rem; color: var(--gold); font-size: .63rem; letter-spacing: .2em; text-transform: uppercase; }
+    .letter-shell h3 { margin: 0 0 1.2rem; font-family: var(--serif); font-size: 1.8rem; font-weight: 400; }
+    .letter-content {
+      max-width: 465px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .55s ease, transform .55s ease;
+      pointer-events: none;
+    }
+    .letter-shell.is-open .letter-content { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .letter-content p { margin-bottom: 1.1rem; color: #d6d2cb; font-size: .96rem; line-height: 1.85; }
+    .letter-content .letter-signoff { margin-top: 1.5rem; color: var(--rose); font-family: var(--serif); font-size: 1.15rem; font-style: italic; }
+    .letter-button {
+      position: relative;
+      z-index: 1;
+      margin-top: 1.15rem;
+      padding: .82rem 1.3rem;
+      border: 1px solid rgba(214, 165, 166, .55);
+      background: transparent;
+      color: var(--cream);
+      cursor: pointer;
+      font-size: .74rem;
+      letter-spacing: .1em;
+      transition: background .25s ease, color .25s ease;
+    }
+    .letter-button:hover { background: var(--rose); color: var(--ink); }
+    .letter-shell.is-open .letter-button { margin-top: .2rem; }
+    .final-thought {
+      max-width: 710px;
+      margin: 4rem auto 0;
+      color: rgba(242, 237, 229, .72);
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 3vw, 1.7rem);
+      font-style: italic;
+      line-height: 1.65;
+    }
+    footer { padding: 1.8rem; border-top: 1px solid var(--line); color: rgba(242,237,229,.48); text-align: center; font-size: .72rem; letter-spacing: .08em; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .cards .reveal:nth-child(2) { transition-delay: .12s; }
+    .cards .reveal:nth-child(3) { transition-delay: .24s; }
+    @media (max-width: 700px) {
+      .site-header { padding: .85rem 1.1rem; }
+      .top-nav { display: none; }
+      .hero::after { inset: 8% 5%; }
+      .section { padding-right: 1.3rem; padding-left: 1.3rem; }
+      .apology-copy { margin-left: 0; }
+      .cards { grid-template-columns: 1fr; gap: .8rem; }
+      .thought-card { min-height: 0; padding: 1.35rem 1.3rem; }
+      .thought-card h3 { margin: 1.1rem 0 .4rem; }
+      .letter-shell { padding: 1.55rem 1.2rem; }
+      .letter-shell.is-open { min-height: 610px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true"><span class="progress-bar" id="progress"></span></div>
+  <header class="site-header" id="site-header">
+    <a class="monogram" href="#inicio" aria-label="Volver al inicio">S<span>.</span></a>
+    <div class="header-actions">
+      <nav class="top-nav" aria-label="Navegación principal">
+        <a href="#perdon">La disculpa</a>
+        <a href="#sin-excusas">Lo importante</a>
+        <a href="#carta">La carta</a>
+      </nav>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">
+        <span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="sound-label">Sonido: no</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <span class="eyebrow">Una nota personal</span>
+        <p class="hero-name">Para Francy</p>
+        <h1 id="hero-title">Hay algo que quiero decirte...</h1>
+        <p class="hero-subtitle">Esta vez quiero hacerlo con calma, sinceridad y sin buscar excusas.</p>
+        <a class="primary-link" href="#perdon">Leer algo que quiero contarte <span aria-hidden="true">→</span></a>
+      </div>
+      <span class="scroll-note" aria-hidden="true">Tómate tu tiempo</span>
+    </section>
+
+    <section class="section apology-section" id="perdon" aria-labelledby="apology-title">
+      <div class="section-inner">
+        <div class="reveal apology-copy">
+          <span class="section-kicker">01 — Hacerme responsable</span>
+          <h2 id="apology-title">Primero, quiero pedirte perdón.</h2>
+          <div class="section-rule"></div>
+          <p><span class="initial">F</span>rancy, quiero pedirte perdón por lo que pasó. Sé que decirte que quería robarte un beso pudo hacerte sentir incómoda o mal, y eso es algo que no quiero ignorar.</p>
+          <p>Aunque finalmente no lo hice, entiendo que mi intención también importa. No quiero justificarme ni hacer como si no hubiera pasado nada.</p>
+          <p>Reconozco que debí tener más consideración y, sobre todo, respetar que algo así debe ser mutuo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section no-excuses" id="sin-excusas" aria-labelledby="excuses-title">
+      <div class="section-inner">
+        <div class="reveal">
+          <span class="section-kicker">02 — Sin condiciones</span>
+          <h2 id="excuses-title">No busco justificarme.</h2>
+          <p class="section-intro">Ser sincero sobre lo sucedido no elimina la responsabilidad de lo que uno hace o piensa. Quiero reconocerlo sin poner un “pero” después.</p>
+        </div>
+        <div class="cards">
+          <article class="thought-card reveal">
+            <span class="card-number">01</span>
+            <h3>Reconocer</h3>
+            <p>Hacerme cargo de mis errores es el primer paso; no basta con esperar que el tiempo los borre.</p>
+          </article>
+          <article class="thought-card reveal">
+            <span class="card-number">02</span>
+            <h3>Respetar</h3>
+            <p>Tus sentimientos y tus límites merecen respeto, sin condiciones y sin tener que explicarlos.</p>
+          </article>
+          <article class="thought-card reveal">
+            <span class="card-number">03</span>
+            <h3>Sin esperar</h3>
+            <p>Una disculpa sincera no debe traer consigo la expectativa de recibir perdón inmediato.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section values-section" aria-labelledby="values-title">
+      <div class="section-inner reveal">
+        <span class="section-kicker">03 — Lo que sí quiero decir</span>
+        <h2 id="values-title">Hay algo que quiero que tengas presente.</h2>
+        <div class="section-rule"></div>
+        <div class="closing-copy">
+          <p>Valoro mucho la confianza que hemos construido y no quisiera que una situación como esta te hiciera sentir diferente conmigo.</p>
+          <p>No quiero que te sientas presionada, incómoda ni responsable de cómo me pueda sentir yo.</p>
+          <p>Simplemente quería reconocer que pude hacerte sentir mal y que lo lamento de verdad.</p>
+        </div>
+        <p class="signature-line">— Sebastián</p>
+      </div>
+    </section>
+
+    <section class="section letter-section" id="carta" aria-labelledby="letter-title">
+      <div class="section-inner reveal">
+        <span class="section-kicker">04 — Unas últimas palabras</span>
+        <h2 id="letter-title">Una carta, sin prisa.</h2>
+        <p class="section-intro" style="color: var(--muted);">Puedes abrirla cuando quieras. No hay nada que tengas que hacer después.</p>
+        <div class="letter-shell" id="letter">
+          <div class="letter-seal" aria-hidden="true">S</div>
+          <p class="letter-label">Para Francy</p>
+          <h3>Con sinceridad</h3>
+          <div class="letter-content" id="letter-content" aria-hidden="true">
+            <p>Francy:</p>
+            <p>No espero que estas palabras solucionen automáticamente lo sucedido. Tampoco espero que tengas que responderme de alguna manera especial.</p>
+            <p>Solo quería tomarme el tiempo de hacer algo diferente para decirte algo que considero importante.</p>
+            <p>Me equivoqué, lo reconozco y te pido perdón.</p>
+            <p>Gracias por tomarte el tiempo de leerme.</p>
+            <p class="letter-signoff">Con sinceridad,<br>Sebastián</p>
+          </div>
+          <button class="letter-button" id="letter-button" type="button" aria-expanded="false" aria-controls="letter-content">Abrir la carta</button>
+        </div>
+        <p class="final-thought">“A veces, lo más importante no es encontrar las palabras perfectas, sino tener la honestidad de reconocer cuando nos equivocamos”.</p>
+      </div>
+    </section>
+  </main>
+  <footer>Hecho con sinceridad · Sebastián</footer>
+
+  <script>
+    (function () {
+      const progress = document.getElementById("progress");
+      const header = document.getElementById("site-header");
+      let scrollTicking = false;
+      function updateScroll() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0) + "%";
+        header.classList.toggle("scrolled", window.scrollY > 24);
+        scrollTicking = false;
+      }
+      window.addEventListener("scroll", function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(updateScroll);
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScroll();
+
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+        revealItems.forEach(function (item) { revealObserver.observe(item); });
+      } else {
+        revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+      }
+
+      const letter = document.getElementById("letter");
+      const letterButton = document.getElementById("letter-button");
+      const letterContent = document.getElementById("letter-content");
+      letterButton.addEventListener("click", function () {
+        const isOpen = letter.classList.toggle("is-open");
+        letterButton.setAttribute("aria-expanded", String(isOpen));
+        letterContent.setAttribute("aria-hidden", String(!isOpen));
+        letterButton.textContent = isOpen ? "Cerrar la carta" : "Abrir la carta";
+      });
+
+      const soundButton = document.getElementById("sound-toggle");
+      const soundLabel = document.getElementById("sound-label");
+      let audioContext = null;
+      let oscillators = [];
+      let gainNode = null;
+      soundButton.addEventListener("click", async function () {
+        const isPlaying = soundButton.getAttribute("aria-pressed") === "true";
+        if (isPlaying) {
+          if (gainNode && audioContext) {
+            gainNode.gain.setTargetAtTime(0, audioContext.currentTime, .18);
+            window.setTimeout(function () {
+              oscillators.forEach(function (oscillator) { oscillator.stop(); });
+              oscillators = [];
+              audioContext.close();
+              audioContext = null;
+              gainNode = null;
+            }, 800);
+          }
+          soundButton.setAttribute("aria-pressed", "false");
+          soundButton.setAttribute("aria-label", "Activar música ambiental");
+          soundLabel.textContent = "Sonido: no";
+          return;
+        }
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          soundLabel.textContent = "Sonido no disponible";
+          soundButton.setAttribute("aria-label", "Sonido no disponible en este navegador");
+          return;
+        }
+        try {
+          audioContext = new AudioContextClass();
+          await audioContext.resume();
+          gainNode = audioContext.createGain();
+          gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+          gainNode.gain.setTargetAtTime(.018, audioContext.currentTime, .8);
+          gainNode.connect(audioContext.destination);
+          [130.81, 196, 261.63].forEach(function (frequency, index) {
+            const oscillator = audioContext.createOscillator();
+            const voiceGain = audioContext.createGain();
+            oscillator.type = index === 1 ? "sine" : "triangle";
+            oscillator.frequency.value = frequency;
+            voiceGain.gain.value = index === 0 ? .42 : .2;
+            oscillator.connect(voiceGain);
+            voiceGain.connect(gainNode);
+            oscillator.start();
+            oscillators.push(oscillator);
+          });
+          soundButton.setAttribute("aria-pressed", "true");
+          soundButton.setAttribute("aria-label", "Desactivar música ambiental");
+          soundLabel.textContent = "Sonido: sí";
+        } catch (error) {
+          soundLabel.textContent = "Sonido no disponible";
+          soundButton.setAttribute("aria-label", "No se pudo iniciar el sonido ambiental");
+          console.error("No se pudo iniciar el sonido ambiental.", error);
+        }
+      });
+
+      const canvas = document.getElementById("particles");
+      const context = canvas.getContext("2d");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let particles = [];
+      let frameId = null;
+      let canvasWidth = 0;
+      let canvasHeight = 0;
+      function resizeCanvas() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvasWidth = canvas.clientWidth;
+        canvasHeight = canvas.clientHeight;
+        canvas.width = canvasWidth * ratio;
+        canvas.height = canvasHeight * ratio;
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        const count = Math.min(42, Math.floor(canvasWidth / 30));
+        particles = Array.from({ length: count }, function () {
+          return {
+            x: Math.random() * canvasWidth,
+            y: Math.random() * canvasHeight,
+            radius: Math.random() * 1.4 + .4,
+            speed: Math.random() * .16 + .035,
+            alpha: Math.random() * .32 + .09
+          };
+        });
+        if (reducedMotion) drawParticles(false);
+      }
+      function drawParticles(animate) {
+        context.clearRect(0, 0, canvasWidth, canvasHeight);
+        particles.forEach(function (particle) {
+          context.beginPath();
+          context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          context.fillStyle = "rgba(214, 165, 166, " + particle.alpha + ")";
+          context.fill();
+          if (animate) {
+            particle.y -= particle.speed;
+            if (particle.y < -2) {
+              particle.y = canvasHeight + 2;
+              particle.x = Math.random() * canvasWidth;
+            }
+          }
+        });
+        if (animate) frameId = window.requestAnimationFrame(function () { drawParticles(true); });
+      }
+      resizeCanvas();
+      if (!reducedMotion) frameId = window.requestAnimationFrame(function () { drawParticles(true); });
+      window.addEventListener("resize", function () {
+        if (frameId) window.cancelAnimationFrame(frameId);
+        resizeCanvas();
+        if (!reducedMotion) frameId = window.requestAnimationFrame(function () { drawParticles(true); });
+      }, { passive: true });
+    }());
+  </script>
+</body>
+</html>
