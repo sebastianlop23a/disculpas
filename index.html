@@ -9,7 +9,7 @@
   <style>
     :root {
       color-scheme: dark;
-      --ink: #0b0b0d;
+      --ink: #050506;
       --paper: #f5f5f2;
       --muted: #aaa9ad;
       --lime: #ffffff;
@@ -48,7 +48,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 26px 7vw;
-      background: rgba(11, 11, 13, .52);
+      background: rgba(5, 5, 6, .84);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
@@ -90,7 +90,7 @@
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, .18);
       border-radius: 3px;
-      background: #171719;
+      background: #080809;
       transform: perspective(1400px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
       transform-style: preserve-3d;
       transition: border-color .3s ease, transform .35s ease-out;
@@ -101,7 +101,7 @@
       display: block;
       width: 100%;
       height: 100%;
-      filter: saturate(.72) contrast(1.08);
+      filter: grayscale(22%) brightness(.62) contrast(1.12);
       object-fit: cover;
       transform: scale(1.035);
       animation: media-drift 18s ease-in-out infinite alternate;
@@ -124,7 +124,7 @@
     }
 
     .hero-media::after {
-      background: linear-gradient(0deg, rgba(0, 0, 0, .68), transparent 58%, rgba(0, 0, 0, .08));
+      background: linear-gradient(0deg, rgba(0, 0, 0, .8), rgba(0, 0, 0, .24) 58%, rgba(0, 0, 0, .34));
     }
 
     .hero-media:hover {
@@ -132,7 +132,7 @@
     }
 
     .hero-media:hover img {
-      filter: saturate(1) contrast(1.02);
+      filter: grayscale(0%) brightness(.76) contrast(1.05);
       transform: scale(1.09);
     }
 
@@ -235,7 +235,7 @@
       overflow: hidden;
       border-top: 1px solid rgba(255, 255, 255, .2);
       border-bottom: 1px solid rgba(255, 255, 255, .2);
-      background: #101012;
+      background: #060607;
       color: var(--paper);
       font-size: clamp(1.1rem, 2.2vw, 1.7rem);
       font-weight: 800;
@@ -468,7 +468,7 @@
 
     .gallery {
       padding: 76px 7vw 100px;
-      background: #151518;
+      background: #080809;
     }
 
     .gallery-heading {
@@ -502,7 +502,7 @@
       position: relative;
       overflow: hidden;
       margin: 0;
-      background: #242428;
+      background: #050506;
       transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(calc(var(--lift, 0px) + var(--reveal-y, 0px)));
       transform-style: preserve-3d;
       transition: box-shadow .35s ease, opacity .65s ease, transform .45s ease-out;
@@ -517,13 +517,13 @@
     .photo img {
       width: 100%;
       height: 100%;
-      filter: grayscale(28%) contrast(1.04);
+      filter: grayscale(38%) brightness(.78) contrast(1.08);
       object-fit: cover;
       transition: filter .55s ease, transform .55s ease;
     }
 
     .photo:hover img {
-      filter: grayscale(0%) contrast(1);
+      filter: grayscale(0%) brightness(.98) contrast(1.02);
       transform: scale(1.045);
     }
 
@@ -618,8 +618,10 @@
       align-items: center;
       overflow: hidden;
       padding: 86px 10vw;
-      background: var(--lime);
-      color: var(--ink);
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      background: radial-gradient(ellipse at 82% 120%, rgba(255, 255, 255, .08), transparent 38%), #09090b;
+      color: var(--paper);
     }
 
     .join::after {
@@ -628,9 +630,9 @@
       bottom: -180px;
       width: 360px;
       height: 360px;
-      border: 1px solid rgba(17, 16, 20, .14);
+      border: 1px solid rgba(255, 255, 255, .12);
       border-radius: 50%;
-      box-shadow: 0 0 0 36px rgba(11, 11, 13, .04), 0 0 0 72px rgba(11, 11, 13, .04);
+      box-shadow: 0 0 0 36px rgba(255, 255, 255, .025), 0 0 0 72px rgba(255, 255, 255, .025);
       content: "";
       pointer-events: none;
     }
@@ -654,13 +656,13 @@
     .join .button {
       position: relative;
       z-index: 1;
-      border-color: var(--ink);
-      background: var(--ink);
-      color: white;
+      border-color: var(--paper);
+      background: var(--paper);
+      color: var(--ink);
     }
 
     .join .button:hover {
-      background: #302c35;
+      background: #d8d8dc;
     }
 
     footer {
