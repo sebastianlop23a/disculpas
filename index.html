@@ -3,621 +3,644 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10171c">
-  <meta name="description" content="Unas palabras sinceras para Francy, de Sebastián.">
-  <title>Para Francy — con sinceridad</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#111014">
+  <meta name="description" content="La comunidad de quienes vivimos a Martin Garrix en Bogotá. Revive la noche, únete al grupo y descubre nuestra mezcla en Spotify.">
+  <title>Garrix Crew Bogotá — Martin Garrix en Bogotá</title>
   <style>
     :root {
       color-scheme: dark;
-      --ink: #10171c;
-      --ink-soft: #172127;
-      --cream: #f2ede5;
-      --muted: #bbb8b1;
-      --rose: #d6a5a6;
-      --gold: #c9ab7b;
-      --line: rgba(242, 237, 229, .15);
-      --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif;
+      --ink: #111014;
+      --paper: #f7f4ef;
+      --muted: #aaa5b1;
+      --lime: #d7ff63;
+      --pink: #ff5ca8;
+      --violet: #9c62ff;
+      --blue: #39d9ff;
+      --line: rgba(255, 255, 255, .16);
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      background: var(--ink);
-      color: var(--cream);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-    }
-    body::before {
-      position: fixed;
-      z-index: -1;
-      inset: 0;
-      content: "";
       background:
-        radial-gradient(ellipse at 82% 18%, rgba(116, 77, 82, .18), transparent 34rem),
-        radial-gradient(ellipse at 10% 70%, rgba(73, 94, 96, .13), transparent 38rem),
-        linear-gradient(145deg, #121a20, #10171c 62%, #151b20);
+        radial-gradient(ellipse at 50% 55%, rgba(86, 43, 149, .08), transparent 50%),
+        var(--ink);
+      color: var(--paper);
+      font-family: "Segoe UI", Arial, sans-serif;
     }
-    button, a { font: inherit; }
-    a { color: inherit; }
-    button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
-    ::selection { color: var(--ink); background: var(--rose); }
-    .progress-track {
-      position: fixed;
-      z-index: 20;
-      inset: 0 0 auto;
-      height: 2px;
-      background: rgba(255,255,255,.07);
+
+    a {
+      color: inherit;
     }
-    .progress-bar {
-      display: block;
-      width: 0;
-      height: 100%;
-      background: linear-gradient(90deg, var(--rose), var(--gold));
-      transition: width .12s linear;
-    }
-    .site-header {
-      position: fixed;
-      z-index: 10;
-      inset: 2px 0 auto;
+
+    .topbar {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 0;
       display: flex;
+      width: 100%;
       align-items: center;
       justify-content: space-between;
-      padding: 1rem clamp(1.25rem, 5vw, 5rem);
-      border-bottom: 1px solid transparent;
-      transition: background .35s ease, border-color .35s ease;
+      padding: 26px 7vw;
+      border-bottom: 1px solid var(--line);
     }
-    .site-header.scrolled {
-      background: rgba(16, 23, 28, .84);
-      border-color: var(--line);
-      backdrop-filter: blur(14px);
-    }
-    .monogram {
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      letter-spacing: .08em;
-      text-decoration: none;
-    }
-    .monogram span { color: var(--rose); }
-    .header-actions { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); }
-    .top-nav { display: flex; gap: clamp(.8rem, 2.3vw, 2rem); }
-    .top-nav a {
-      color: var(--muted);
-      font-size: .68rem;
-      letter-spacing: .13em;
+
+    .brand {
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
       text-decoration: none;
       text-transform: uppercase;
-      transition: color .25s ease;
     }
-    .top-nav a:hover { color: var(--cream); }
-    .sound-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
-      padding: .5rem 0;
-      border: 0;
-      background: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: .68rem;
-      letter-spacing: .12em;
+
+    .brand span {
+      color: var(--lime);
+    }
+
+    .location {
+      color: var(--paper);
+      font-size: .72rem;
+      letter-spacing: .16em;
       text-transform: uppercase;
     }
-    .sound-icon { display: flex; align-items: center; gap: 2px; height: 14px; }
-    .sound-icon i { width: 2px; height: 5px; background: var(--rose); border-radius: 2px; }
-    .sound-toggle[aria-pressed="true"] .sound-icon i { animation: sound-wave .8s ease-in-out infinite alternate; }
-    .sound-icon i:nth-child(2) { animation-delay: .18s; height: 10px; }
-    .sound-icon i:nth-child(3) { animation-delay: .34s; height: 7px; }
-    @keyframes sound-wave { to { height: 13px; } }
-    main { overflow: clip; }
+
     .hero {
       position: relative;
-      display: grid;
-      min-height: 100svh;
-      place-items: center;
-      padding: 8rem 1.5rem 5rem;
       isolation: isolate;
+      display: flex;
+      min-height: min(790px, 100svh);
+      align-items: flex-end;
+      overflow: hidden;
+      padding: 150px 7vw 82px;
+      background:
+        linear-gradient(90deg, rgba(17, 16, 20, .92) 0%, rgba(17, 16, 20, .58) 55%, rgba(17, 16, 20, .12) 100%),
+        linear-gradient(0deg, var(--ink) 0%, transparent 46%),
+        url("imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.23.55%20PM.jpeg") center 42% / cover;
     }
-    #particles {
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
+
+    .hero::before,
     .hero::after {
       position: absolute;
       z-index: -1;
-      inset: 10% 8%;
-      border: 1px solid rgba(201, 171, 123, .12);
+      inset: 0;
       content: "";
       pointer-events: none;
     }
-    .hero-content { width: min(100%, 850px); text-align: center; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: .8rem;
-      color: var(--gold);
-      font-size: .68rem;
-      font-weight: 500;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before, .eyebrow::after { width: 28px; height: 1px; background: currentColor; content: ""; opacity: .7; }
-    .hero-name {
-      margin: 1.05rem 0 .45rem;
-      color: var(--rose);
-      font-family: var(--serif);
-      font-size: clamp(1.15rem, 3vw, 1.55rem);
-      font-style: italic;
-      letter-spacing: .08em;
-    }
-    h1, h2, p { margin-top: 0; }
-    h1, h2 { font-family: var(--serif); font-weight: 400; }
-    h1 {
-      max-width: 760px;
-      margin: 0 auto;
-      font-size: clamp(3rem, 8.6vw, 7.4rem);
-      letter-spacing: -.045em;
-      line-height: 1.05;
-    }
-    .hero-subtitle {
-      max-width: 470px;
-      margin: 1.7rem auto 2.3rem;
-      color: var(--muted);
-      font-size: clamp(.95rem, 2vw, 1.06rem);
-      line-height: 1.8;
-    }
-    .primary-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 1.2rem;
-      padding: .92rem 1.15rem .92rem 1.4rem;
-      border: 1px solid rgba(214, 165, 166, .55);
-      color: var(--cream);
-      font-size: .74rem;
-      letter-spacing: .09em;
-      text-decoration: none;
-      transition: background .3s ease, border-color .3s ease, transform .3s ease;
-    }
-    .primary-link:hover { transform: translateY(-3px); border-color: var(--rose); background: rgba(214, 165, 166, .1); }
-    .primary-link span { color: var(--rose); font-size: 1.1rem; transition: transform .3s ease; }
-    .primary-link:hover span { transform: translateX(4px); }
-    .scroll-note {
-      position: absolute;
-      bottom: 1.7rem;
-      display: flex;
-      align-items: center;
-      gap: .8rem;
-      color: rgba(242, 237, 229, .47);
-      font-size: .61rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-    .scroll-note::before { width: 38px; height: 1px; background: currentColor; content: ""; }
-    .section { position: relative; padding: clamp(6rem, 13vw, 11rem) 1.5rem; }
-    .section-inner { width: min(100%, 960px); margin: 0 auto; }
-    .section-kicker {
-      display: block;
-      margin-bottom: 1rem;
-      color: var(--gold);
-      font-size: .68rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-    .section h2 {
-      margin-bottom: 1.6rem;
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      letter-spacing: -.035em;
-      line-height: 1.12;
-    }
-    .apology-section { background: linear-gradient(180deg, rgba(22, 31, 37, .1), rgba(22, 31, 37, .74)); }
-    .apology-copy { max-width: 730px; margin-left: auto; }
-    .apology-copy p, .values-intro, .closing-copy {
-      color: #d0cdc7;
-      font-size: clamp(1rem, 1.7vw, 1.12rem);
-      line-height: 2;
-    }
-    .apology-copy p + p { margin-top: 1.15rem; }
-    .initial { float: left; margin: .02em .16em -.04em 0; color: var(--rose); font-family: var(--serif); font-size: 4.7rem; line-height: 1; }
-    .section-rule { width: 55px; height: 1px; margin: 2rem 0; background: var(--gold); opacity: .75; }
-    .no-excuses .section-inner { text-align: center; }
-    .no-excuses .section-intro { max-width: 610px; margin: 0 auto 3.2rem; color: var(--muted); }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      text-align: left;
-    }
-    .thought-card {
-      position: relative;
-      min-height: 255px;
-      padding: 1.7rem 1.5rem;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
-      transition: border-color .35s ease, transform .35s ease, background .35s ease;
-    }
-    .thought-card:hover { transform: translateY(-7px); border-color: rgba(214, 165, 166, .55); background: rgba(255,255,255,.055); }
-    .thought-card::after {
-      position: absolute;
-      right: -25px;
-      bottom: -63px;
-      width: 130px;
-      height: 130px;
-      border: 1px solid rgba(201, 171, 123, .2);
-      border-radius: 50%;
-      content: "";
-      transition: transform .6s ease;
-    }
-    .thought-card:hover::after { transform: scale(1.25); }
-    .card-number { color: var(--gold); font-family: var(--serif); font-size: 1.1rem; font-style: italic; }
-    .thought-card h3 { margin: 2rem 0 .7rem; font-family: var(--serif); font-size: 1.5rem; font-weight: 400; }
-    .thought-card p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.8; }
-    .values-section { background: linear-gradient(180deg, rgba(22, 31, 37, .66), rgba(22, 31, 37, .15)); }
-    .values-section .section-inner { max-width: 760px; }
-    .values-section h2 { max-width: 640px; }
-    .closing-copy { max-width: 700px; }
-    .signature-line { margin-top: 2rem; color: var(--rose); font-family: var(--serif); font-size: 1.5rem; font-style: italic; }
-    .letter-section { padding-top: clamp(5rem, 9vw, 7rem); padding-bottom: clamp(6rem, 13vw, 10rem); }
-    .letter-section .section-inner { max-width: 760px; text-align: center; }
-    .letter-shell {
-      position: relative;
-      width: min(100%, 530px);
-      min-height: 315px;
-      margin: 2.3rem auto 0;
-      padding: 2rem;
-      overflow: hidden;
-      border: 1px solid rgba(201, 171, 123, .34);
+
+    .hero::before {
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(214, 165, 166, .13), transparent 60%),
-        linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.01));
-      transition: min-height .6s ease, border-color .35s ease, background .45s ease;
+        radial-gradient(ellipse at 78% 24%, rgba(156, 98, 255, .45), transparent 38%),
+        radial-gradient(ellipse at 20% 62%, rgba(57, 217, 255, .18), transparent 38%);
+      mix-blend-mode: screen;
+      animation: glow-drift 9s ease-in-out infinite alternate;
     }
-    .letter-shell.is-open { min-height: 570px; border-color: rgba(214, 165, 166, .55); }
-    .letter-seal {
-      display: grid;
-      width: 54px;
-      height: 54px;
-      margin: 1rem auto 1.1rem;
-      place-items: center;
-      border: 1px solid rgba(214, 165, 166, .58);
+
+    .hero::after {
+      background:
+        repeating-conic-gradient(from 222deg at 58% 105%, transparent 0deg 8deg, rgba(156, 98, 255, .11) 8.5deg 9deg, transparent 9.5deg 17deg),
+        linear-gradient(115deg, transparent 32%, rgba(255, 92, 168, .12) 48%, transparent 63%);
+      opacity: .7;
+      animation: light-sweep 8s ease-in-out infinite alternate;
+    }
+
+    .light-orb {
+      position: absolute;
+      z-index: -1;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      color: var(--rose);
-      font-family: var(--serif);
-      font-size: 1.3rem;
-      transition: transform .4s ease, background .4s ease;
+      background: var(--blue);
+      box-shadow: 0 0 12px 4px rgba(57, 217, 255, .65), 0 0 34px 10px rgba(57, 217, 255, .18);
+      animation: orb-flicker 3.2s ease-in-out infinite;
     }
-    .letter-shell.is-open .letter-seal { transform: rotate(45deg); background: rgba(214, 165, 166, .1); }
-    .letter-label { margin-bottom: .35rem; color: var(--gold); font-size: .63rem; letter-spacing: .2em; text-transform: uppercase; }
-    .letter-shell h3 { margin: 0 0 1.2rem; font-family: var(--serif); font-size: 1.8rem; font-weight: 400; }
-    .letter-content {
-      max-width: 465px;
-      margin: 0 auto;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity .55s ease, transform .55s ease;
-      pointer-events: none;
+
+    .light-orb-one {
+      top: 31%;
+      right: 17%;
     }
-    .letter-shell.is-open .letter-content { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    .letter-content p { margin-bottom: 1.1rem; color: #d6d2cb; font-size: .96rem; line-height: 1.85; }
-    .letter-content .letter-signoff { margin-top: 1.5rem; color: var(--rose); font-family: var(--serif); font-size: 1.15rem; font-style: italic; }
-    .letter-button {
+
+    .light-orb-two {
+      top: 52%;
+      right: 37%;
+      width: 6px;
+      height: 6px;
+      background: var(--pink);
+      box-shadow: 0 0 12px 4px rgba(255, 92, 168, .65), 0 0 34px 10px rgba(255, 92, 168, .18);
+      animation-delay: -1.6s;
+    }
+
+    .hero-content {
       position: relative;
       z-index: 1;
-      margin-top: 1.15rem;
-      padding: .82rem 1.3rem;
-      border: 1px solid rgba(214, 165, 166, .55);
-      background: transparent;
-      color: var(--cream);
-      cursor: pointer;
-      font-size: .74rem;
-      letter-spacing: .1em;
-      transition: background .25s ease, color .25s ease;
+      max-width: 760px;
     }
-    .letter-button:hover { background: var(--rose); color: var(--ink); }
-    .letter-shell.is-open .letter-button { margin-top: .2rem; }
-    .final-thought {
-      max-width: 710px;
-      margin: 4rem auto 0;
-      color: rgba(242, 237, 229, .72);
-      font-family: var(--serif);
-      font-size: clamp(1.25rem, 3vw, 1.7rem);
-      font-style: italic;
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 22px;
+      color: var(--lime);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 30px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(3.5rem, 10vw, 8.6rem);
+      font-weight: 900;
+      letter-spacing: -.085em;
+      line-height: .86;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      color: var(--lime);
+      text-shadow: 0 0 24px rgba(215, 255, 99, .32);
+      animation: title-glow 3.2s ease-in-out infinite alternate;
+    }
+
+    .hero-copy {
+      max-width: 470px;
+      margin: 25px 0 30px;
+      color: #e3dfe7;
+      font-size: clamp(1rem, 2vw, 1.16rem);
       line-height: 1.65;
     }
-    footer { padding: 1.8rem; border-top: 1px solid var(--line); color: rgba(242,237,229,.48); text-align: center; font-size: .72rem; letter-spacing: .08em; }
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-    .cards .reveal:nth-child(2) { transition-delay: .12s; }
-    .cards .reveal:nth-child(3) { transition-delay: .24s; }
-    @media (max-width: 700px) {
-      .site-header { padding: .85rem 1.1rem; }
-      .top-nav { display: none; }
-      .hero::after { inset: 8% 5%; }
-      .section { padding-right: 1.3rem; padding-left: 1.3rem; }
-      .apology-copy { margin-left: 0; }
-      .cards { grid-template-columns: 1fr; gap: .8rem; }
-      .thought-card { min-height: 0; padding: 1.35rem 1.3rem; }
-      .thought-card h3 { margin: 1.1rem 0 .4rem; }
-      .letter-shell { padding: 1.55rem 1.2rem; }
-      .letter-shell.is-open { min-height: 610px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
+
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .2s ease, background-color .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: var(--lime);
+      box-shadow: 0 0 22px rgba(215, 255, 99, .14);
+      color: var(--ink);
+    }
+
+    .button-primary:hover {
+      background: #e4ff91;
+    }
+
+    .button-secondary {
+      border-color: rgba(255, 255, 255, .48);
+      color: white;
+    }
+
+    .button-secondary:hover {
+      background: rgba(255, 255, 255, .1);
+      box-shadow: 0 0 24px rgba(156, 98, 255, .3);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(280px, 1fr);
+      gap: 8vw;
+      align-items: end;
+      padding: 112px 10vw 100px;
+    }
+
+    .intro h2,
+    .gallery-heading h2 {
+      margin: 0;
+      font-size: clamp(2.4rem, 5vw, 4.7rem);
+      font-weight: 850;
+      letter-spacing: -.065em;
+      line-height: .98;
+      text-transform: uppercase;
+    }
+
+    .intro h2 span {
+      color: var(--pink);
+    }
+
+    .intro p {
+      max-width: 510px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .visualizer {
+      display: flex;
+      min-height: 122px;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(20px, 5vw, 72px);
+      overflow: hidden;
+      padding: 24px 7vw;
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+      background: linear-gradient(90deg, rgba(57, 217, 255, .04), rgba(156, 98, 255, .12), rgba(255, 92, 168, .04));
+    }
+
+    .visualizer-label {
+      flex: 0 0 auto;
+      color: #c8c0d0;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .spectrum {
+      display: flex;
+      width: min(460px, 55vw);
+      height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .spectrum span {
+      width: 4px;
+      height: 36px;
+      flex: 1 1 4px;
+      max-width: 8px;
+      border-radius: 8px;
+      background: linear-gradient(0deg, var(--blue), var(--violet) 56%, var(--pink));
+      box-shadow: 0 0 10px rgba(156, 98, 255, .36);
+      transform: scaleY(.24);
+      transform-origin: center;
+      animation: equalize 1s ease-in-out infinite alternate;
+    }
+
+    .spectrum span:nth-child(4n + 1) { height: 22px; animation-delay: -.3s; }
+    .spectrum span:nth-child(4n + 2) { height: 42px; animation-delay: -.8s; }
+    .spectrum span:nth-child(4n + 3) { height: 30px; animation-delay: -.55s; }
+    .spectrum span:nth-child(5n) { height: 48px; animation-delay: -.15s; }
+
+    .gallery {
+      padding: 76px 7vw 100px;
+      background: #19171d;
+    }
+
+    .gallery-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .gallery-heading h2 span {
+      color: var(--lime);
+    }
+
+    .gallery-heading p {
+      max-width: 260px;
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-auto-rows: 220px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .photo {
+      position: relative;
+      overflow: hidden;
+      margin: 0;
+      background: #29262e;
+      transition: box-shadow .3s ease, transform .3s ease;
+    }
+
+    .photo:nth-child(5n + 1),
+    .photo:nth-child(5n + 4) {
+      grid-row: span 2;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+
+    .photo:hover img {
+      transform: scale(1.045);
+    }
+
+    .photo:hover {
+      z-index: 1;
+      box-shadow: 0 0 0 1px rgba(215, 255, 99, .65), 0 0 28px rgba(156, 98, 255, .35);
+      transform: translateY(-2px);
+    }
+
+    .photo figcaption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .7));
+      color: white;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .join {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 32px;
+      align-items: center;
+      overflow: hidden;
+      padding: 86px 10vw;
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .join::after {
+      position: absolute;
+      right: 24%;
+      bottom: -180px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(17, 16, 20, .14);
+      border-radius: 50%;
+      box-shadow: 0 0 0 36px rgba(17, 16, 20, .04), 0 0 0 72px rgba(17, 16, 20, .04);
+      content: "";
+      pointer-events: none;
+    }
+
+    .join h2 {
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 5.2rem);
+      font-weight: 900;
+      letter-spacing: -.075em;
+      line-height: .92;
+      text-transform: uppercase;
+    }
+
+    .join p {
+      margin: 15px 0 0;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .join .button {
+      position: relative;
+      z-index: 1;
+      border-color: var(--ink);
+      background: var(--ink);
+      color: white;
+    }
+
+    .join .button:hover {
+      background: #302c35;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 25px 7vw;
+      color: var(--muted);
+      font-size: .74rem;
+      letter-spacing: .06em;
+    }
+
+    footer span:last-child {
+      color: var(--paper);
+    }
+
+    @keyframes glow-drift {
+      from { transform: translate3d(-2%, -1%, 0) scale(1); opacity: .55; }
+      to { transform: translate3d(2%, 1%, 0) scale(1.08); opacity: 1; }
+    }
+
+    @keyframes light-sweep {
+      from { transform: translateX(-2%); opacity: .3; }
+      to { transform: translateX(2%); opacity: .85; }
+    }
+
+    @keyframes orb-flicker {
+      0%, 100% { opacity: .35; transform: scale(.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    @keyframes title-glow {
+      from { text-shadow: 0 0 14px rgba(215, 255, 99, .2); }
+      to { text-shadow: 0 0 32px rgba(215, 255, 99, .56); }
+    }
+
+    @keyframes equalize {
+      from { transform: scaleY(.2); }
+      to { transform: scaleY(1); }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        padding: 21px 6vw;
+      }
+
+      .location {
+        font-size: .62rem;
+      }
+
+      .hero {
+        min-height: 740px;
+        min-height: min(790px, 94svh);
+        padding: 130px 6vw 58px;
+        background-position: 55% center;
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 76px 7vw;
+      }
+
+      .gallery {
+        padding: 64px 5vw 72px;
+      }
+
+      .gallery-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .photo-grid {
+        grid-auto-rows: 180px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .photo:nth-child(5n + 1),
+      .photo:nth-child(5n + 4) {
+        grid-row: span 1;
+      }
+
+      .photo:nth-child(3n + 1) {
+        grid-row: span 2;
+      }
+
+      .join {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 66px 7vw;
+      }
+
+      .join .button {
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .photo-grid {
+        grid-auto-rows: 145px;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="progress-track" aria-hidden="true"><span class="progress-bar" id="progress"></span></div>
-  <header class="site-header" id="site-header">
-    <a class="monogram" href="#inicio" aria-label="Volver al inicio">S<span>.</span></a>
-    <div class="header-actions">
-      <nav class="top-nav" aria-label="Navegación principal">
-        <a href="#perdon">La disculpa</a>
-        <a href="#sin-excusas">Lo importante</a>
-        <a href="#carta">La carta</a>
-      </nav>
-      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">
-        <span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="sound-label">Sonido: no</span>
-      </button>
-    </div>
+  <header class="topbar">
+    <a class="brand" href="#inicio">Garrix <span>Crew</span></a>
+    <span class="location">Bogotá, Colombia · 2026</span>
   </header>
 
   <main>
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <canvas id="particles" aria-hidden="true"></canvas>
+      <span class="light-orb light-orb-one" aria-hidden="true"></span>
+      <span class="light-orb light-orb-two" aria-hidden="true"></span>
       <div class="hero-content">
-        <span class="eyebrow">Una nota personal</span>
-        <p class="hero-name">Para Francy</p>
-        <h1 id="hero-title">Hay algo que quiero decirte...</h1>
-        <p class="hero-subtitle">Esta vez quiero hacerlo con calma, sinceridad y sin buscar excusas.</p>
-        <a class="primary-link" href="#perdon">Leer algo que quiero contarte <span aria-hidden="true">→</span></a>
-      </div>
-      <span class="scroll-note" aria-hidden="true">Tómate tu tiempo</span>
-    </section>
-
-    <section class="section apology-section" id="perdon" aria-labelledby="apology-title">
-      <div class="section-inner">
-        <div class="reveal apology-copy">
-          <span class="section-kicker">01 — Hacerme responsable</span>
-          <h2 id="apology-title">Primero, quiero pedirte perdón.</h2>
-          <div class="section-rule"></div>
-          <p><span class="initial">F</span>rancy, quiero pedirte perdón por lo que pasó. Sé que decirte que quería robarte un beso pudo hacerte sentir incómoda o mal, y eso es algo que no quiero ignorar.</p>
-          <p>Aunque finalmente no lo hice, entiendo que mi intención también importa. No quiero justificarme ni hacer como si no hubiera pasado nada.</p>
-          <p>Reconozco que debí tener más consideración y, sobre todo, respetar que algo así debe ser mutuo.</p>
+        <p class="eyebrow">Una ciudad · una misma energía</p>
+        <h1 id="hero-title">La noche<br>nos <span>juntó.</span></h1>
+        <p class="hero-copy">Si también cantaste, saltaste y lo viviste todo en el concierto de Martin Garrix en Bogotá, aquí tienes tu gente.</p>
+        <div class="actions">
+          <a class="button button-primary" href="https://chat.whatsapp.com/K14Wl5ILL0uFkp21eYNiG5" target="_blank" rel="noopener noreferrer">Únete a WhatsApp <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="https://open.spotify.com/blend/taste-match/8d4a35a76e5ccab2?si=jhyKIIqaTcKYl2pYrDX7Pw&amp;fallback=getapp" target="_blank" rel="noopener noreferrer">Nuestra mezcla en Spotify <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
-    <section class="section no-excuses" id="sin-excusas" aria-labelledby="excuses-title">
-      <div class="section-inner">
-        <div class="reveal">
-          <span class="section-kicker">02 — Sin condiciones</span>
-          <h2 id="excuses-title">No busco justificarme.</h2>
-          <p class="section-intro">Ser sincero sobre lo sucedido no elimina la responsabilidad de lo que uno hace o piensa. Quiero reconocerlo sin poner un “pero” después.</p>
-        </div>
-        <div class="cards">
-          <article class="thought-card reveal">
-            <span class="card-number">01</span>
-            <h3>Reconocer</h3>
-            <p>Hacerme cargo de mis errores es el primer paso; no basta con esperar que el tiempo los borre.</p>
-          </article>
-          <article class="thought-card reveal">
-            <span class="card-number">02</span>
-            <h3>Respetar</h3>
-            <p>Tus sentimientos y tus límites merecen respeto, sin condiciones y sin tener que explicarlos.</p>
-          </article>
-          <article class="thought-card reveal">
-            <span class="card-number">03</span>
-            <h3>Sin esperar</h3>
-            <p>Una disculpa sincera no debe traer consigo la expectativa de recibir perdón inmediato.</p>
-          </article>
-        </div>
+    <section class="intro" aria-labelledby="intro-title">
+      <h2 id="intro-title">El concierto<br>terminó.<br><span>La conexión</span><br>sigue.</h2>
+      <p>Un espacio para volver a encontrarnos, compartir las fotos y los videos de esa noche, hablar de música y conocer a más personas de Bogotá que sienten la misma energía. La pista nos juntó; ahora hagamos comunidad.</p>
+    </section>
+
+    <div class="visualizer" aria-hidden="true">
+      <span class="visualizer-label">La energía sigue sonando</span>
+      <div class="spectrum">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <section class="gallery" id="recuerdos" aria-labelledby="gallery-title">
+      <div class="gallery-heading">
+        <h2 id="gallery-title">Así se vivió<br><span>en Bogotá.</span></h2>
+        <p>Una noche para guardar. Desliza, encuentra tu recuerdo y compártelo con la crew.</p>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.23.55%20PM.jpeg" alt="El público reunido frente al escenario del concierto" loading="lazy" decoding="async"><figcaption>La crew reunida</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.23.58%20PM.jpeg" alt="Asistentes disfrutando juntos del concierto" loading="lazy" decoding="async"><figcaption>Una sola energía</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.03%20PM.jpeg" alt="Luces y emoción entre el público" loading="lazy" decoding="async"><figcaption>Momentos que quedan</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.04%20PM.jpeg" alt="El escenario iluminado durante el show" loading="lazy" decoding="async"><figcaption>En medio del show</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.09%20PM.jpeg" alt="Fans cantando y celebrando en Bogotá" loading="lazy" decoding="async"><figcaption>Cantamos a todo pulmón</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.10%20PM.jpeg" alt="El público vive la música frente a la tarima" loading="lazy" decoding="async"><figcaption>La pista encendida</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.11%20PM.jpeg" alt="Vista de la multitud en el concierto" loading="lazy" decoding="async"><figcaption>Bogotá presente</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.25%20PM.jpeg" alt="Asistentes celebrando la noche del concierto" loading="lazy" decoding="async"><figcaption>Una noche inolvidable</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.28%20PM.jpeg" alt="La multitud reunida para ver a Martin Garrix" loading="lazy" decoding="async"><figcaption>Todos en el mismo beat</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.30%20PM.jpeg" alt="Fans compartiendo la emoción del concierto" loading="lazy" decoding="async"><figcaption>Compartimos la emoción</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.33%20PM.jpeg" alt="Vista del concierto y sus asistentes" loading="lazy" decoding="async"><figcaption>El recuerdo sigue vivo</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.34%20PM.jpeg" alt="El público disfruta de la música en vivo" loading="lazy" decoding="async"><figcaption>La música nos conecta</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.36%20PM.jpeg" alt="Asistentes saltando al ritmo de la música" loading="lazy" decoding="async"><figcaption>Saltamos sin parar</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.38%20PM%20%281%29.jpeg" alt="El concierto desde una vista entre el público" loading="lazy" decoding="async"><figcaption>Desde la pista</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.38%20PM.jpeg" alt="Fans celebrando juntos el show en Bogotá" loading="lazy" decoding="async"><figcaption>Lo vivimos juntos</figcaption></figure>
+        <figure class="photo"><img src="imagenes%20martin/WhatsApp%20Image%202026-12-14%20at%208.24.39%20PM.jpeg" alt="El público despide una noche llena de música" loading="lazy" decoding="async"><figcaption>Y esto apenas empieza</figcaption></figure>
       </div>
     </section>
 
-    <section class="section values-section" aria-labelledby="values-title">
-      <div class="section-inner reveal">
-        <span class="section-kicker">03 — Lo que sí quiero decir</span>
-        <h2 id="values-title">Hay algo que quiero que tengas presente.</h2>
-        <div class="section-rule"></div>
-        <div class="closing-copy">
-          <p>Valoro mucho la confianza que hemos construido y no quisiera que una situación como esta te hiciera sentir diferente conmigo.</p>
-          <p>No quiero que te sientas presionada, incómoda ni responsable de cómo me pueda sentir yo.</p>
-          <p>Simplemente quería reconocer que pude hacerte sentir mal y que lo lamento de verdad.</p>
-        </div>
-        <p class="signature-line">— Sebastián</p>
+    <section class="join" aria-labelledby="join-title">
+      <div>
+        <h2 id="join-title">La próxima canción empieza aquí.</h2>
+        <p>Únete al grupo y sigue conectado con la comunidad Garrix de Bogotá.</p>
       </div>
-    </section>
-
-    <section class="section letter-section" id="carta" aria-labelledby="letter-title">
-      <div class="section-inner reveal">
-        <span class="section-kicker">04 — Unas últimas palabras</span>
-        <h2 id="letter-title">Una carta, sin prisa.</h2>
-        <p class="section-intro" style="color: var(--muted);">Puedes abrirla cuando quieras. No hay nada que tengas que hacer después.</p>
-        <div class="letter-shell" id="letter">
-          <div class="letter-seal" aria-hidden="true">S</div>
-          <p class="letter-label">Para Francy</p>
-          <h3>Con sinceridad</h3>
-          <div class="letter-content" id="letter-content" aria-hidden="true">
-            <p>Francy:</p>
-            <p>No espero que estas palabras solucionen automáticamente lo sucedido. Tampoco espero que tengas que responderme de alguna manera especial.</p>
-            <p>Solo quería tomarme el tiempo de hacer algo diferente para decirte algo que considero importante.</p>
-            <p>Me equivoqué, lo reconozco y te pido perdón.</p>
-            <p>Gracias por tomarte el tiempo de leerme.</p>
-            <p class="letter-signoff">Con sinceridad,<br>Sebastián</p>
-          </div>
-          <button class="letter-button" id="letter-button" type="button" aria-expanded="false" aria-controls="letter-content">Abrir la carta</button>
-        </div>
-        <p class="final-thought">“A veces, lo más importante no es encontrar las palabras perfectas, sino tener la honestidad de reconocer cuando nos equivocamos”.</p>
-      </div>
+      <a class="button" href="https://chat.whatsapp.com/K14Wl5ILL0uFkp21eYNiG5" target="_blank" rel="noopener noreferrer">Entrar a la comunidad <span aria-hidden="true">↗</span></a>
     </section>
   </main>
-  <footer>Hecho con sinceridad · Sebastián</footer>
 
-  <script>
-    (function () {
-      const progress = document.getElementById("progress");
-      const header = document.getElementById("site-header");
-      let scrollTicking = false;
-      function updateScroll() {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        progress.style.width = (scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0) + "%";
-        header.classList.toggle("scrolled", window.scrollY > 24);
-        scrollTicking = false;
-      }
-      window.addEventListener("scroll", function () {
-        if (!scrollTicking) {
-          window.requestAnimationFrame(updateScroll);
-          scrollTicking = true;
-        }
-      }, { passive: true });
-      updateScroll();
-
-      const revealItems = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window) {
-        const revealObserver = new IntersectionObserver(function (entries, observer) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.14 });
-        revealItems.forEach(function (item) { revealObserver.observe(item); });
-      } else {
-        revealItems.forEach(function (item) { item.classList.add("is-visible"); });
-      }
-
-      const letter = document.getElementById("letter");
-      const letterButton = document.getElementById("letter-button");
-      const letterContent = document.getElementById("letter-content");
-      letterButton.addEventListener("click", function () {
-        const isOpen = letter.classList.toggle("is-open");
-        letterButton.setAttribute("aria-expanded", String(isOpen));
-        letterContent.setAttribute("aria-hidden", String(!isOpen));
-        letterButton.textContent = isOpen ? "Cerrar la carta" : "Abrir la carta";
-      });
-
-      const soundButton = document.getElementById("sound-toggle");
-      const soundLabel = document.getElementById("sound-label");
-      let audioContext = null;
-      let oscillators = [];
-      let gainNode = null;
-      soundButton.addEventListener("click", async function () {
-        const isPlaying = soundButton.getAttribute("aria-pressed") === "true";
-        if (isPlaying) {
-          if (gainNode && audioContext) {
-            gainNode.gain.setTargetAtTime(0, audioContext.currentTime, .18);
-            window.setTimeout(function () {
-              oscillators.forEach(function (oscillator) { oscillator.stop(); });
-              oscillators = [];
-              audioContext.close();
-              audioContext = null;
-              gainNode = null;
-            }, 800);
-          }
-          soundButton.setAttribute("aria-pressed", "false");
-          soundButton.setAttribute("aria-label", "Activar música ambiental");
-          soundLabel.textContent = "Sonido: no";
-          return;
-        }
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) {
-          soundLabel.textContent = "Sonido no disponible";
-          soundButton.setAttribute("aria-label", "Sonido no disponible en este navegador");
-          return;
-        }
-        try {
-          audioContext = new AudioContextClass();
-          await audioContext.resume();
-          gainNode = audioContext.createGain();
-          gainNode.gain.setValueAtTime(0, audioContext.currentTime);
-          gainNode.gain.setTargetAtTime(.018, audioContext.currentTime, .8);
-          gainNode.connect(audioContext.destination);
-          [130.81, 196, 261.63].forEach(function (frequency, index) {
-            const oscillator = audioContext.createOscillator();
-            const voiceGain = audioContext.createGain();
-            oscillator.type = index === 1 ? "sine" : "triangle";
-            oscillator.frequency.value = frequency;
-            voiceGain.gain.value = index === 0 ? .42 : .2;
-            oscillator.connect(voiceGain);
-            voiceGain.connect(gainNode);
-            oscillator.start();
-            oscillators.push(oscillator);
-          });
-          soundButton.setAttribute("aria-pressed", "true");
-          soundButton.setAttribute("aria-label", "Desactivar música ambiental");
-          soundLabel.textContent = "Sonido: sí";
-        } catch (error) {
-          soundLabel.textContent = "Sonido no disponible";
-          soundButton.setAttribute("aria-label", "No se pudo iniciar el sonido ambiental");
-          console.error("No se pudo iniciar el sonido ambiental.", error);
-        }
-      });
-
-      const canvas = document.getElementById("particles");
-      const context = canvas.getContext("2d");
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let particles = [];
-      let frameId = null;
-      let canvasWidth = 0;
-      let canvasHeight = 0;
-      function resizeCanvas() {
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        canvasWidth = canvas.clientWidth;
-        canvasHeight = canvas.clientHeight;
-        canvas.width = canvasWidth * ratio;
-        canvas.height = canvasHeight * ratio;
-        context.setTransform(ratio, 0, 0, ratio, 0, 0);
-        const count = Math.min(42, Math.floor(canvasWidth / 30));
-        particles = Array.from({ length: count }, function () {
-          return {
-            x: Math.random() * canvasWidth,
-            y: Math.random() * canvasHeight,
-            radius: Math.random() * 1.4 + .4,
-            speed: Math.random() * .16 + .035,
-            alpha: Math.random() * .32 + .09
-          };
-        });
-        if (reducedMotion) drawParticles(false);
-      }
-      function drawParticles(animate) {
-        context.clearRect(0, 0, canvasWidth, canvasHeight);
-        particles.forEach(function (particle) {
-          context.beginPath();
-          context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-          context.fillStyle = "rgba(214, 165, 166, " + particle.alpha + ")";
-          context.fill();
-          if (animate) {
-            particle.y -= particle.speed;
-            if (particle.y < -2) {
-              particle.y = canvasHeight + 2;
-              particle.x = Math.random() * canvasWidth;
-            }
-          }
-        });
-        if (animate) frameId = window.requestAnimationFrame(function () { drawParticles(true); });
-      }
-      resizeCanvas();
-      if (!reducedMotion) frameId = window.requestAnimationFrame(function () { drawParticles(true); });
-      window.addEventListener("resize", function () {
-        if (frameId) window.cancelAnimationFrame(frameId);
-        resizeCanvas();
-        if (!reducedMotion) frameId = window.requestAnimationFrame(function () { drawParticles(true); });
-      }, { passive: true });
-    }());
-  </script>
+  <footer>
+    <span>GAR RIX CREW · BOGOTÁ, COLOMBIA</span>
+    <span>Hecho por fans, para fans.</span>
+  </footer>
 </body>
 </html>
