@@ -216,13 +216,53 @@
       font-size: clamp(1.25rem, 3vw, 2.4rem);
       font-weight: 800;
       line-height: 1;
-      animation: mark-pulse 3.8s ease-in-out infinite;
+      text-shadow: 0 0 18px rgba(255, 255, 255, .5);
+      animation: cross-float 5.2s ease-in-out infinite;
     }
 
     .hero-marks span:nth-child(1) { top: 34%; left: 8%; }
     .hero-marks span:nth-child(2) { top: 27%; right: 12%; animation-delay: -1s; }
     .hero-marks span:nth-child(3) { top: 61%; right: 24%; animation-delay: -2.2s; }
     .hero-marks span:nth-child(4) { top: 18%; left: 32%; animation-delay: -3s; }
+    .hero-marks span:nth-child(5) { top: 73%; left: 74%; animation-delay: -1.7s; }
+    .hero-marks span:nth-child(6) { top: 44%; left: 54%; animation-delay: -3.8s; }
+    .hero-marks span:nth-child(7) { top: 13%; right: 35%; animation-delay: -2.7s; }
+    .hero-marks span:nth-child(8) { top: 78%; left: 19%; animation-delay: -.8s; }
+    .hero-marks span:nth-child(9) { top: 51%; right: 7%; animation-delay: -4.4s; }
+    .hero-marks span:nth-child(10) { top: 10%; left: 63%; animation-delay: -1.3s; }
+
+    .cross-marquee {
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, .2);
+      border-bottom: 1px solid rgba(255, 255, 255, .2);
+      background: #101012;
+      color: var(--paper);
+      font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .cross-marquee-track {
+      display: flex;
+      width: max-content;
+      padding: 18px 0;
+      animation: cross-marquee 24s linear infinite;
+    }
+
+    .cross-marquee-track span {
+      flex: 0 0 auto;
+      padding-right: clamp(28px, 5vw, 72px);
+      letter-spacing: .15em;
+      word-spacing: .45em;
+    }
+
+    .cross-marquee-track span:nth-child(2) {
+      color: #99999e;
+    }
+
+    .cross-marquee:hover .cross-marquee-track {
+      animation-play-state: paused;
+    }
 
     .light-orb {
       position: absolute;
@@ -552,6 +592,24 @@
       text-transform: uppercase;
     }
 
+    .photo figcaption::after {
+      position: absolute;
+      top: 5px;
+      right: 14px;
+      color: white;
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 800;
+      opacity: 0;
+      transform: rotate(-45deg) scale(.6);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .photo:hover figcaption::after {
+      opacity: 1;
+      transform: rotate(0) scale(1);
+    }
+
     .join {
       position: relative;
       display: grid;
@@ -640,9 +698,14 @@
       to { transform: translateX(-48%) scale(1.02); opacity: 1; }
     }
 
-    @keyframes mark-pulse {
-      0%, 100% { opacity: .32; transform: scale(.85) rotate(-8deg); }
-      50% { opacity: .95; transform: scale(1.08) rotate(8deg); }
+    @keyframes cross-float {
+      0%, 100% { opacity: .18; transform: translate3d(0, 0, 0) rotate(-24deg) scale(.72); }
+      35% { opacity: .92; transform: translate3d(7px, -13px, 0) rotate(28deg) scale(1.08); }
+      70% { opacity: .58; transform: translate3d(-10px, -24px, 0) rotate(112deg) scale(.92); }
+    }
+
+    @keyframes cross-marquee {
+      to { transform: translateX(-50%); }
     }
 
     @keyframes light-sweep {
@@ -781,7 +844,7 @@
         <span class="hero-media-label">Bogotá · 2026</span>
       </div>
       <span class="hero-wordmark" aria-hidden="true">MARTIN GARRIX</span>
-      <div class="hero-marks" aria-hidden="true"><span>+</span><span>×</span><span>+</span><span>×</span></div>
+      <div class="hero-marks" aria-hidden="true"><span>+</span><span>×</span><span>+</span><span>×</span><span>×</span><span>+</span><span>×</span><span>+</span><span>×</span><span>+</span></div>
       <div class="hero-content">
         <p class="eyebrow">Una ciudad · una misma energía</p>
         <h1 id="hero-title">La noche<br>nos <span>juntó.</span></h1>
@@ -792,6 +855,13 @@
         </div>
       </div>
     </section>
+
+    <div class="cross-marquee" aria-hidden="true">
+      <div class="cross-marquee-track">
+        <span>+ × + × + × + × + × + × + × + ×</span>
+        <span>+ × + × + × + × + × + × + × + ×</span>
+      </div>
+    </div>
 
     <section class="intro" aria-labelledby="intro-title">
       <h2 id="intro-title">El concierto<br>terminó.<br><span>La conexión</span><br>sigue.</h2>
